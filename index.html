@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+
+    <div class="header-top">
+
+        <div>
+            <h1>Task Management System</h1>
+
+            <p>
+                Organize your tasks and manage your time efficiently
+            </p>
+        </div>
+
+
+        <button
+            class="logout-btn"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</header>
+
+
+        <!-- Add Task Section -->
+        <section class="add-task-section">
+
+            <h2>Add New Task</h2>
+
+            <div class="task-form">
+
+                <div class="form-group">
+                    <label>Task Name</label>
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter task name"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label>Priority</label>
+
+                    <select id="priorityInput">
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium" selected>
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Due Date</label>
+
+                    <input
+                        type="date"
+                        id="dateInput"
+                    >
+                </div>
+
+
+                <button
+                    id="addTaskBtn"
+                    onclick="addTask()"
+                >
+                    + Add Task
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+
+            <div class="stat-card">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending Tasks</p>
+            </div>
+
+
+            <div class="stat-card">
+                <h3 id="completedTasks">0</h3>
+                <p>Completed Tasks</p>
+            </div>
+
+        </section>
+
+
+        <!-- Search and Filter -->
+        <section class="controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search tasks..."
+                oninput="displayTasks()"
+            >
+
+
+            <select
+                id="filterInput"
+                onchange="displayTasks()"
+            >
+
+                <option value="all">
+                    All Tasks
+                </option>
+
+                <option value="pending">
+                    Pending
+                </option>
+
+                <option value="completed">
+                    Completed
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- Task List -->
+        <section class="task-section">
+
+            <h2>My Tasks</h2>
+
+            <div id="taskList">
+
+                <!-- Tasks will appear here -->
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
